@@ -8,7 +8,7 @@ import { addOneHour } from "@/lib/time";
 const initialState: AddSlotFormState = {};
 
 const inputClass =
-  "mt-1.5 w-full rounded-xl border border-card-border bg-card px-3 py-2 text-card-foreground outline-none focus:border-accent focus:ring-2 focus:ring-accent/20";
+  "mt-1.5 w-full min-w-0 rounded-xl border border-card-border bg-card px-3 py-2 text-card-foreground outline-none focus:border-accent focus:ring-2 focus:ring-accent/20";
 
 export function AddSlotForm({ token }: { token: string }) {
   const [state, formAction, pending] = useActionState(addSlotAction.bind(null, token), initialState);
@@ -24,11 +24,11 @@ export function AddSlotForm({ token }: { token: string }) {
   };
 
   return (
-    <form action={formAction} className="grid grid-cols-1 gap-4 sm:grid-cols-4">
-      <div className="sm:col-span-1">
+    <form action={formAction} className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+      <div className="col-span-2 min-w-0 sm:col-span-1">
         <DatePicker name="date" label="Date" />
       </div>
-      <div>
+      <div className="min-w-0">
         <label htmlFor="startTime" className="block text-sm font-medium text-card-foreground-muted">
           Start
         </label>
@@ -42,7 +42,7 @@ export function AddSlotForm({ token }: { token: string }) {
           className={inputClass}
         />
       </div>
-      <div>
+      <div className="min-w-0">
         <label htmlFor="endTime" className="block text-sm font-medium text-card-foreground-muted">
           End
         </label>
@@ -60,13 +60,13 @@ export function AddSlotForm({ token }: { token: string }) {
         />
         <p className="mt-1 text-xs text-card-foreground-muted">Defaults to an hour after start — edit if needed.</p>
       </div>
-      <div>
+      <div className="min-w-0">
         <label htmlFor="capacity" className="block text-sm font-medium text-card-foreground-muted">
           Capacity
         </label>
         <input id="capacity" name="capacity" type="number" min={1} defaultValue={6} required className={inputClass} />
       </div>
-      <div className="sm:col-span-4">
+      <div className="col-span-2 min-w-0 sm:col-span-4">
         <label htmlFor="notes" className="block text-sm font-medium text-card-foreground-muted">
           Notes <span className="text-card-foreground-muted/70">(optional)</span>
         </label>
@@ -78,9 +78,9 @@ export function AddSlotForm({ token }: { token: string }) {
         />
       </div>
 
-      {state.error && <p className="text-sm font-medium text-error sm:col-span-4">{state.error}</p>}
+      {state.error && <p className="col-span-2 text-sm font-medium text-error sm:col-span-4">{state.error}</p>}
 
-      <div className="sm:col-span-4">
+      <div className="col-span-2 sm:col-span-4">
         <button
           type="submit"
           disabled={pending}

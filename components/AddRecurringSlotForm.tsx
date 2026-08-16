@@ -8,7 +8,7 @@ import { addOneHour } from "@/lib/time";
 const initialState: AddRecurringFormState = {};
 
 const inputClass =
-  "mt-1.5 w-full rounded-xl border border-card-border bg-card px-3 py-2 text-card-foreground outline-none focus:border-accent focus:ring-2 focus:ring-accent/20";
+  "mt-1.5 w-full min-w-0 rounded-xl border border-card-border bg-card px-3 py-2 text-card-foreground outline-none focus:border-accent focus:ring-2 focus:ring-accent/20";
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
@@ -24,11 +24,11 @@ export function AddRecurringSlotForm({ token }: { token: string }) {
   };
 
   return (
-    <form action={formAction} className="grid grid-cols-1 gap-4 sm:grid-cols-4">
-      <div className="sm:col-span-1">
+    <form action={formAction} className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+      <div className="col-span-2 min-w-0 sm:col-span-1">
         <DatePicker name="startDate" label="Starting from" />
       </div>
-      <div>
+      <div className="min-w-0">
         <label htmlFor="dayOfWeek" className="block text-sm font-medium text-card-foreground-muted">
           Every
         </label>
@@ -40,7 +40,7 @@ export function AddRecurringSlotForm({ token }: { token: string }) {
           ))}
         </select>
       </div>
-      <div>
+      <div className="min-w-0">
         <label htmlFor="rStartTime" className="block text-sm font-medium text-card-foreground-muted">
           Start
         </label>
@@ -54,7 +54,7 @@ export function AddRecurringSlotForm({ token }: { token: string }) {
           className={inputClass}
         />
       </div>
-      <div>
+      <div className="min-w-0">
         <label htmlFor="rEndTime" className="block text-sm font-medium text-card-foreground-muted">
           End
         </label>
@@ -71,13 +71,13 @@ export function AddRecurringSlotForm({ token }: { token: string }) {
           className={inputClass}
         />
       </div>
-      <div>
+      <div className="min-w-0">
         <label htmlFor="rCapacity" className="block text-sm font-medium text-card-foreground-muted">
           Capacity
         </label>
         <input id="rCapacity" name="capacity" type="number" min={1} defaultValue={6} required className={inputClass} />
       </div>
-      <div>
+      <div className="min-w-0">
         <label htmlFor="weeksCount" className="block text-sm font-medium text-card-foreground-muted">
           Repeat for
         </label>
@@ -90,24 +90,24 @@ export function AddRecurringSlotForm({ token }: { token: string }) {
             max={26}
             defaultValue={8}
             required
-            className={inputClass + " mt-0 min-w-0 flex-1"}
+            className={inputClass + " mt-0 flex-1"}
           />
           <span className="whitespace-nowrap text-sm text-card-foreground-muted">weeks</span>
         </div>
       </div>
-      <div className="sm:col-span-4">
+      <div className="col-span-2 min-w-0 sm:col-span-4">
         <label htmlFor="rNotes" className="block text-sm font-medium text-card-foreground-muted">
           Notes <span className="text-card-foreground-muted/70">(optional)</span>
         </label>
         <input id="rNotes" name="notes" placeholder="e.g. Reformer, beginners welcome" className={inputClass} />
       </div>
 
-      {state.error && <p className="text-sm font-medium text-error sm:col-span-4">{state.error}</p>}
+      {state.error && <p className="col-span-2 text-sm font-medium text-error sm:col-span-4">{state.error}</p>}
       {state.success && (
-        <p className="text-sm font-medium text-accent sm:col-span-4">{state.success}</p>
+        <p className="col-span-2 text-sm font-medium text-accent sm:col-span-4">{state.success}</p>
       )}
 
-      <div className="sm:col-span-4">
+      <div className="col-span-2 sm:col-span-4">
         <button
           type="submit"
           disabled={pending}
