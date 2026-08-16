@@ -70,10 +70,13 @@ export async function bookSlotAction(
   const slot = await getSlotById(slotId);
   if (slot) {
     const manageUrl = `${process.env.SITE_URL}/booking/${cancelToken}`;
-    await Promise.allSettled([
+    const results = await Promise.allSettled([
       sendBookingNotificationToBrielle({ slot, fullName, phone, email, message: message || null, partySize }),
       sendCancelLinkToAttendee({ slot, fullName, email, manageUrl, partySize }),
     ]);
+    for (const result of results) {
+      if (result.status === "rejected") console.error("Booking email failed to send:", result.reason);
+    }
   }
 
   redirect(`/booking/${cancelToken}`);

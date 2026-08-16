@@ -63,15 +63,19 @@ export default async function DashboardPage(props: PageProps<"/manage/[token]/da
         </form>
       </div>
 
-      <section className="mt-10 rounded-2xl border border-card-border bg-card px-5 py-5 shadow-sm">
-        <h2 className="font-heading text-xl font-bold text-card-foreground">Add a class</h2>
+      <details open className="mt-10 rounded-2xl border border-card-border bg-card px-5 py-5 shadow-sm">
+        <summary className="cursor-pointer font-heading text-xl font-bold text-card-foreground">
+          Add a class
+        </summary>
         <div className="mt-4">
           <AddSlotForm token={token} />
         </div>
-      </section>
+      </details>
 
-      <section className="mt-6 rounded-2xl border border-card-border bg-card px-5 py-5 shadow-sm">
-        <h2 className="font-heading text-xl font-bold text-card-foreground">Add a recurring class</h2>
+      <details open className="mt-6 rounded-2xl border border-card-border bg-card px-5 py-5 shadow-sm">
+        <summary className="cursor-pointer font-heading text-xl font-bold text-card-foreground">
+          Add a recurring class
+        </summary>
         <p className="mt-1 text-sm text-card-foreground-muted">
           Creates one class per week on the day you pick — each one can still be edited or closed individually
           afterward.
@@ -79,7 +83,7 @@ export default async function DashboardPage(props: PageProps<"/manage/[token]/da
         <div className="mt-4">
           <AddRecurringSlotForm token={token} />
         </div>
-      </section>
+      </details>
 
       <section className="mt-10">
         <h2 className="font-heading text-xl font-bold text-foreground">Upcoming</h2>

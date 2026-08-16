@@ -90,7 +90,7 @@ export function AddRecurringSlotForm({ token }: { token: string }) {
             max={26}
             defaultValue={8}
             required
-            className={inputClass + " mt-0"}
+            className={inputClass + " mt-0 min-w-0 flex-1"}
           />
           <span className="whitespace-nowrap text-sm text-card-foreground-muted">weeks</span>
         </div>

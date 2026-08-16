@@ -122,98 +122,100 @@ export function DatePicker({ name, label }: { name: string; label: string }) {
       </button>
 
       {open && (
-        <div
-          role="dialog"
-          aria-label={label}
-          className="absolute z-10 mt-2 w-72 rounded-2xl border border-card-border bg-card p-4 shadow-lg"
-        >
-          <div className="flex items-center justify-between">
-            <button
-              type="button"
-              onClick={() => goToMonth(-1)}
-              aria-label="Previous month"
-              className="rounded-full px-2 py-1 text-card-foreground hover:bg-black/5"
-            >
-              ←
-            </button>
-            <p className="font-medium text-card-foreground">
-              {MONTH_NAMES[viewMonth]} {viewYear}
-            </p>
-            <button
-              type="button"
-              onClick={() => goToMonth(1)}
-              aria-label="Next month"
-              className="rounded-full px-2 py-1 text-card-foreground hover:bg-black/5"
-            >
-              →
-            </button>
-          </div>
-
-          <div className="mt-3 grid grid-cols-7 gap-1 text-center text-xs text-card-foreground-muted">
-            {WEEKDAYS.map((d) => (
-              <div key={d} className="py-1">
-                {d}
-              </div>
-            ))}
-          </div>
-
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-6">
           <div
-            className="grid grid-cols-7 gap-1 text-center text-sm"
-            onKeyDown={(e) => {
-              switch (e.key) {
-                case "ArrowRight":
-                  e.preventDefault();
-                  moveFocus(1);
-                  break;
-                case "ArrowLeft":
-                  e.preventDefault();
-                  moveFocus(-1);
-                  break;
-                case "ArrowDown":
-                  e.preventDefault();
-                  moveFocus(7);
-                  break;
-                case "ArrowUp":
-                  e.preventDefault();
-                  moveFocus(-7);
-                  break;
-                case "Enter":
-                case " ":
-                  e.preventDefault();
-                  selectDay(focusedDay);
-                  break;
-              }
-            }}
+            role="dialog"
+            aria-label={label}
+            className="w-full max-w-72 rounded-2xl border border-card-border bg-card p-4 shadow-lg"
           >
-            {cells.map((day, i) => {
-              if (day === null) return <div key={`blank-${i}`} />;
-              const iso = toIso(viewYear, viewMonth, day);
-              const disabled = iso < min;
-              const isSelected = iso === selected;
-              return (
-                <button
-                  key={iso}
-                  ref={(el) => {
-                    if (el) dayButtonRefs.current.set(day, el);
-                    else dayButtonRefs.current.delete(day);
-                  }}
-                  type="button"
-                  tabIndex={day === focusedDay ? 0 : -1}
-                  disabled={disabled}
-                  onFocus={() => setFocusedDay(day)}
-                  onClick={() => selectDay(day)}
-                  className={`rounded-full py-1.5 transition ${
-                    isSelected
-                      ? "bg-button-bg font-semibold text-button-ink"
-                      : disabled
-                        ? "text-card-foreground-muted/40"
-                        : "text-card-foreground hover:bg-black/5"
-                  }`}
-                >
-                  {day}
-                </button>
-              );
-            })}
+            <div className="flex items-center justify-between">
+              <button
+                type="button"
+                onClick={() => goToMonth(-1)}
+                aria-label="Previous month"
+                className="rounded-full px-2 py-1 text-card-foreground hover:bg-black/5"
+              >
+                ←
+              </button>
+              <p className="font-medium text-card-foreground">
+                {MONTH_NAMES[viewMonth]} {viewYear}
+              </p>
+              <button
+                type="button"
+                onClick={() => goToMonth(1)}
+                aria-label="Next month"
+                className="rounded-full px-2 py-1 text-card-foreground hover:bg-black/5"
+              >
+                →
+              </button>
+            </div>
+
+            <div className="mt-3 grid grid-cols-7 gap-1 text-center text-xs text-card-foreground-muted">
+              {WEEKDAYS.map((d) => (
+                <div key={d} className="py-1">
+                  {d}
+                </div>
+              ))}
+            </div>
+
+            <div
+              className="grid grid-cols-7 gap-1 text-center text-sm"
+              onKeyDown={(e) => {
+                switch (e.key) {
+                  case "ArrowRight":
+                    e.preventDefault();
+                    moveFocus(1);
+                    break;
+                  case "ArrowLeft":
+                    e.preventDefault();
+                    moveFocus(-1);
+                    break;
+                  case "ArrowDown":
+                    e.preventDefault();
+                    moveFocus(7);
+                    break;
+                  case "ArrowUp":
+                    e.preventDefault();
+                    moveFocus(-7);
+                    break;
+                  case "Enter":
+                  case " ":
+                    e.preventDefault();
+                    selectDay(focusedDay);
+                    break;
+                }
+              }}
+            >
+              {cells.map((day, i) => {
+                if (day === null) return <div key={`blank-${i}`} />;
+                const iso = toIso(viewYear, viewMonth, day);
+                const disabled = iso < min;
+                const isSelected = iso === selected;
+                return (
+                  <button
+                    key={iso}
+                    ref={(el) => {
+                      if (el) dayButtonRefs.current.set(day, el);
+                      else dayButtonRefs.current.delete(day);
+                    }}
+                    type="button"
+                    tabIndex={day === focusedDay ? 0 : -1}
+                    disabled={disabled}
+                    onFocus={() => setFocusedDay(day)}
+                    onClick={() => selectDay(day)}
+                    className={`rounded-full py-1.5 transition ${
+                      isSelected
+                        ? "bg-button-bg font-semibold text-button-ink"
+                        : disabled
+                          ? "text-card-foreground-muted/40"
+                          : "text-card-foreground hover:bg-black/5"
+                    }`}
+                  >
+                    {day}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       )}
