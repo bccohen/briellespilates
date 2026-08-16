@@ -37,7 +37,25 @@ export default async function BookSlotPage(props: PageProps<"/book/[slotId]">) {
           {slot.closed ? t.closedForSignups : t.justFilledUp}
         </p>
       ) : (
-        <BookingForm slotId={slotId} spotsLeft={slot.spots_left} locale={locale} t={t} />
+        <BookingForm
+          slotId={slotId}
+          spotsLeft={slot.spots_left}
+          locale={locale}
+          text={{
+            fullNameLabel: t.fullNameLabel,
+            phoneLabel: t.phoneLabel,
+            phonePlaceholder: t.phonePlaceholder,
+            emailLabel: t.emailLabel,
+            emailHint: t.emailHint,
+            numberOfSpots: t.numberOfSpots,
+            partySizeHint: t.partySizeHint(slot.spots_left),
+            messageLabel: t.messageLabel,
+            optional: t.optional,
+            messagePlaceholder: t.messagePlaceholder,
+            bookingButton: t.bookingButton,
+            bookingButtonPending: t.bookingButtonPending,
+          }}
+        />
       )}
     </main>
   );

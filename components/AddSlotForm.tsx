@@ -24,8 +24,8 @@ export function AddSlotForm({ token }: { token: string }) {
   };
 
   return (
-    <form action={formAction} className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-      <div className="col-span-2 sm:col-span-1">
+    <form action={formAction} className="grid grid-cols-1 gap-4 sm:grid-cols-4">
+      <div className="sm:col-span-1">
         <DatePicker name="date" label="Date" />
       </div>
       <div>
@@ -66,7 +66,7 @@ export function AddSlotForm({ token }: { token: string }) {
         </label>
         <input id="capacity" name="capacity" type="number" min={1} defaultValue={6} required className={inputClass} />
       </div>
-      <div className="col-span-2 sm:col-span-4">
+      <div className="sm:col-span-4">
         <label htmlFor="notes" className="block text-sm font-medium text-card-foreground-muted">
           Notes <span className="text-card-foreground-muted/70">(optional)</span>
         </label>
@@ -78,9 +78,9 @@ export function AddSlotForm({ token }: { token: string }) {
         />
       </div>
 
-      {state.error && <p className="col-span-2 text-sm font-medium text-error sm:col-span-4">{state.error}</p>}
+      {state.error && <p className="text-sm font-medium text-error sm:col-span-4">{state.error}</p>}
 
-      <div className="col-span-2 sm:col-span-4">
+      <div className="sm:col-span-4">
         <button
           type="submit"
           disabled={pending}

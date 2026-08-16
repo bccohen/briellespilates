@@ -24,8 +24,8 @@ export function AddRecurringSlotForm({ token }: { token: string }) {
   };
 
   return (
-    <form action={formAction} className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-      <div className="col-span-2 sm:col-span-1">
+    <form action={formAction} className="grid grid-cols-1 gap-4 sm:grid-cols-4">
+      <div className="sm:col-span-1">
         <DatePicker name="startDate" label="Starting from" />
       </div>
       <div>
@@ -95,19 +95,19 @@ export function AddRecurringSlotForm({ token }: { token: string }) {
           <span className="whitespace-nowrap text-sm text-card-foreground-muted">weeks</span>
         </div>
       </div>
-      <div className="col-span-2 sm:col-span-4">
+      <div className="sm:col-span-4">
         <label htmlFor="rNotes" className="block text-sm font-medium text-card-foreground-muted">
           Notes <span className="text-card-foreground-muted/70">(optional)</span>
         </label>
         <input id="rNotes" name="notes" placeholder="e.g. Reformer, beginners welcome" className={inputClass} />
       </div>
 
-      {state.error && <p className="col-span-2 text-sm font-medium text-error sm:col-span-4">{state.error}</p>}
+      {state.error && <p className="text-sm font-medium text-error sm:col-span-4">{state.error}</p>}
       {state.success && (
-        <p className="col-span-2 text-sm font-medium text-accent sm:col-span-4">{state.success}</p>
+        <p className="text-sm font-medium text-accent sm:col-span-4">{state.success}</p>
       )}
 
-      <div className="col-span-2 sm:col-span-4">
+      <div className="sm:col-span-4">
         <button
           type="submit"
           disabled={pending}
