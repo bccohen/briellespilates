@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import { addRecurringSlotsAction, type AddRecurringFormState } from "@/app/manage/[token]/dashboard/actions";
 import { DatePicker } from "@/components/DatePicker";
+import { TimePicker } from "@/components/TimePicker";
 import { addOneHour } from "@/lib/time";
 
 const initialState: AddRecurringFormState = {};
@@ -40,37 +41,16 @@ export function AddRecurringSlotForm({ token }: { token: string }) {
           ))}
         </select>
       </div>
-      <div className="min-w-0">
-        <label htmlFor="rStartTime" className="block text-sm font-medium text-card-foreground-muted">
-          Start
-        </label>
-        <input
-          id="rStartTime"
-          name="startTime"
-          type="time"
-          required
-          value={startTime}
-          onChange={(e) => handleStartChange(e.target.value)}
-          className={inputClass}
-        />
-      </div>
-      <div className="min-w-0">
-        <label htmlFor="rEndTime" className="block text-sm font-medium text-card-foreground-muted">
-          End
-        </label>
-        <input
-          id="rEndTime"
-          name="endTime"
-          type="time"
-          required
-          value={endTime}
-          onChange={(e) => {
-            setEndTime(e.target.value);
-            setEndTouched(true);
-          }}
-          className={inputClass}
-        />
-      </div>
+      <TimePicker name="startTime" label="Start" value={startTime} onChange={handleStartChange} />
+      <TimePicker
+        name="endTime"
+        label="End"
+        value={endTime}
+        onChange={(value) => {
+          setEndTime(value);
+          setEndTouched(true);
+        }}
+      />
       <div className="min-w-0">
         <label htmlFor="rCapacity" className="block text-sm font-medium text-card-foreground-muted">
           Capacity

@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import { addSlotAction, type AddSlotFormState } from "@/app/manage/[token]/dashboard/actions";
 import { DatePicker } from "@/components/DatePicker";
+import { TimePicker } from "@/components/TimePicker";
 import { addOneHour } from "@/lib/time";
 
 const initialState: AddSlotFormState = {};
@@ -28,35 +29,16 @@ export function AddSlotForm({ token }: { token: string }) {
       <div className="col-span-2 min-w-0 sm:col-span-1">
         <DatePicker name="date" label="Date" />
       </div>
+      <TimePicker name="startTime" label="Start" value={startTime} onChange={handleStartChange} />
       <div className="min-w-0">
-        <label htmlFor="startTime" className="block text-sm font-medium text-card-foreground-muted">
-          Start
-        </label>
-        <input
-          id="startTime"
-          name="startTime"
-          type="time"
-          required
-          value={startTime}
-          onChange={(e) => handleStartChange(e.target.value)}
-          className={inputClass}
-        />
-      </div>
-      <div className="min-w-0">
-        <label htmlFor="endTime" className="block text-sm font-medium text-card-foreground-muted">
-          End
-        </label>
-        <input
-          id="endTime"
+        <TimePicker
           name="endTime"
-          type="time"
-          required
+          label="End"
           value={endTime}
-          onChange={(e) => {
-            setEndTime(e.target.value);
+          onChange={(value) => {
+            setEndTime(value);
             setEndTouched(true);
           }}
-          className={inputClass}
         />
         <p className="mt-1 text-xs text-card-foreground-muted">Defaults to an hour after start — edit if needed.</p>
       </div>
