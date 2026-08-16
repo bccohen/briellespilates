@@ -5,6 +5,7 @@ import { formatDate, formatTimeRange } from "@/lib/format";
 import { AddSlotForm } from "@/components/AddSlotForm";
 import { AddRecurringSlotForm } from "@/components/AddRecurringSlotForm";
 import { ConfirmSubmitForm } from "@/components/ConfirmSubmitForm";
+import { buildGoogleCalendarUrl, buildRosterEventTitle } from "@/lib/calendar";
 import { logoutAction } from "../actions";
 import { deleteSlotAction, removeBookingAction, setSlotClosedAction } from "./actions";
 
@@ -183,6 +184,17 @@ function SlotCard({
           </ConfirmSubmitForm>
         </div>
       </div>
+
+      {slot.closed && (
+        <a
+          href={buildGoogleCalendarUrl(slot, buildRosterEventTitle(activeBookings.map((b) => b.full_name)))}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 inline-block rounded-full border border-card-border px-3 py-1.5 text-xs font-medium text-card-foreground-muted hover:border-accent hover:text-card-foreground"
+        >
+          Add to Google Calendar
+        </a>
+      )}
 
       {slot.bookings.length > 0 && (
         <ul className="mt-4 space-y-2 border-t border-card-border pt-4">

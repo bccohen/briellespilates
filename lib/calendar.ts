@@ -6,16 +6,22 @@ function compact(date: string, time: string) {
   return `${date.replace(/-/g, "")}T${time.slice(0, 5).replace(":", "")}00`;
 }
 
-export function buildGoogleCalendarUrl(slot: ClassSlot) {
+export function buildGoogleCalendarUrl(slot: ClassSlot, title = "Brielle's Pilates") {
   const params = new URLSearchParams({
     action: "TEMPLATE",
-    text: "Brielle's Pilates",
+    text: title,
     dates: `${compact(slot.class_date, slot.start_time)}/${compact(slot.class_date, slot.end_time)}`,
     details: "Pilates class with Brielle.",
     location: slot.location,
     ctz: TIMEZONE,
   });
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
+}
+
+// e.g. "Pilates - Jane Doe" or "Pilates - Jane Doe, John Smith" for a full class.
+export function buildRosterEventTitle(attendeeNames: string[]) {
+  if (attendeeNames.length === 0) return "Pilates";
+  return `Pilates - ${attendeeNames.join(", ")}`;
 }
 
 function escapeIcsText(text: string) {
